@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ENIGMA :: PROTOCOLO AZUL</title>
+
+  <meta name="description" content="Sistema de enigmas. Decifre comandos. Avance níveis.">
+  <meta name="robots" content="index, follow">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue: #1E3A8A;
+      --blue-light: #3B82F6;
+      --bg: #ffffff;
+      --text: #0f172a;
+      --panel: #F3F4F6;
+    }
+
+    body.dark {
+      --bg: #020617;
+      --text: #e5e7eb;
+      --panel: #020617;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Poppins', sans-serif;
+      letter-spacing: 1px;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: var(--bg);
+      border-bottom: 1px solid var(--panel);
+      z-index: 1000;
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: auto;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav span {
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    nav a:hover {
+      color: var(--blue-light);
+    }
+
+    .toggle {
+      cursor: pointer;
+    }
+
+    main {
+      padding-top: 80px;
+    }
+
+    section {
+      max-width: 1200px;
+      margin: auto;
+      padding: 6rem 1.5rem;
+    }
+
+    /* HERO / TERMINAL */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: left;
+    }
+
+    .terminal {
+      background: var(--panel);
+      border-left: 4px solid var(--blue);
+      padding: 2rem;
+      width: 100%;
+      max-width: 700px;
+      font-family: monospace;
+      animation: fadeIn 1s ease;
+    }
+
+    .terminal p {
+      margin-bottom: 0.6rem;
+    }
+
+    .command {
+      color: var(--blue-light);
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.6rem 1.5rem;
+      background: var(--blue);
+      color: #fff;
+      border-radius: 6px;
+      text-decoration: none;
+      font-family: 'Poppins';
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    /* SEÇÕES */
+    .block {
+      background: var(--panel);
+      padding: 2rem;
+      border-radius: 10px;
+      border-left: 4px solid var(--blue);
+    }
+
+    .block h2 {
+      margin-bottom: 1rem;
+      color: var(--blue);
+    }
+
+    .levels {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .level {
+      background: var(--bg);
+      padding: 1.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--panel);
+      transition: transform 0.3s;
+    }
+
+    .level:hover {
+      transform: translateY(-5px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: var(--panel);
+      font-size: 0.85rem;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .terminal {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <nav>
+    <span>PROTOCOLO_AZUL</span>
+    <ul>
+      <li><a href="#arquivo">ARQUIVO</a></li>
+      <li><a href="#enigmas">ENIGMAS</a></li>
+      <li><a href="#acesso">ACESSO</a></li>
+      <li class="toggle" id="toggle">🌙</li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="terminal">
+      <p><span class="command">></span> inicializando_sistema()</p>
+      <p><span class="command">></span> carregando_enigmas...</p>
+      <p><span class="command">></span> acesso_restrito = true</p>
+      <p><span class="command">></span> pronto.</p>
+      <p><strong>Digite o comando correto para avançar.</strong></p>
+
+      <a href="#enigmas" class="btn">EXECUTAR COMANDO</a>
+    </div>
+  </section>
+
+  <!-- ARQUIVO -->
+  <section id="arquivo">
+    <div class="block">
+      <h2>ARQUIVO_01</h2>
+      <p>
+        Este sistema não foi criado para respostas fáceis.<br>
+        Cada seção contém padrões, falhas e decisões.<br>
+        Observe. Interprete. Execute.
+      </p>
+    </div>
+  </section>
+
+  <!-- ENIGMAS -->
+  <section id="enigmas">
+    <div class="block">
+      <h2>ENIGMAS DISPONÍVEIS</h2>
+
+      <div class="levels">
+        <div class="level">
+          <h3>NÍVEL 01</h3>
+          <p>Reconhecimento de padrão lógico.</p>
+        </div>
+
+        <div class="level">
+          <h3>NÍVEL 02</h3>
+          <p>Interpretação de linguagem ambígua.</p>
+        </div>
+
+        <div class="level">
+          <h3>NÍVEL 03</h3>
+          <p>Decisão sob informação incompleta.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACESSO -->
+  <section id="acesso">
+    <div class="block">
+      <h2>REQUISIÇÃO DE ACESSO</h2>
+      <p>
+        Nem todos devem continuar.<br>
+        Caso prossiga, aceite que não haverá retorno ao ponto inicial.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>PROTOCOLO_AZUL © 2026</p>
+</footer>
+
+<script>
+  const toggle = document.getElementById('toggle');
+  const body = document.body;
+
+  if (localStorage.getItem('theme') === 'dark') {
+    body.classList.add('dark');
+    toggle.textContent = '☀️';
+  }
+
+  toggle.onclick = () => {
+    body.classList.toggle('dark');
+    const dark = body.classList.contains('dark');
+    toggle.textContent = dark ? '☀️' : '🌙';
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+  };
+</script>
+
+</body>
+</html>
